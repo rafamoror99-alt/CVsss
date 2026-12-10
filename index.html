@@ -1483,5 +1483,17 @@ Habilidades: ${JSON.stringify(data.skills)}`;
                 .replace(/'/g, '&#039;');
         }
     </script>
+<script>
+  if (window.location.hash.startsWith('#key=')) {
+    const k = decodeURIComponent(window.location.hash.slice(5)).trim();
+    if (k) {
+      Object.keys(localStorage).forEach(item => {
+        if (item.toLowerCase().includes('key') || item.toLowerCase().includes('gemini')) localStorage.setItem(item, k);
+      });
+      localStorage.setItem('gemini_api_key', k);
+      history.replaceState(null, '', window.location.pathname);
+    }
+  }
+</script>
 </body>
 </html>
